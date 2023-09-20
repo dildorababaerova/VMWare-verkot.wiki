@@ -2,7 +2,7 @@
 Mahdollistaa ns.puhutaan tietokoneen luomisen projektia varten. VMWare Pro- versiossa on myös mahdollisuus talentaa virtuaalikoneen tila, jolloin on käytettävissä koko tietokonetta koskeva historiatieto (snapshot), joka vastaa ohjelmakoodin versiohallintaa.
 
 ## VMWare-verkot
-Kun tietokoneeseen (host) luodaan uusi virtuaalikone (guest) se liitetään johonkin kolmesta VNWaren vakioverkosta. Oletuksena uusi kone rakennetaan NAT-verkkoon (Network Address Translation). Siinä virtuaalikoneelle annetaan intranet-osoite. Koulussa on vakioitu siten, että virtuaalikone NAT-verkossa osoitesarjana on `192.168.196.0/24`. Se kannattaa muutaa samaksi myös kotona, jolloin koulusta tuodut virtuaalikonet toimivat suoraan kotikoneessa ilman verkkoasetusmuutoksia. Oikea tietokone eli VMWare host käyttää silloin IP-osoiteetta `192.168.196.1` ja virtuaalikone eli VMWare guest saa osoiteensa NAT- verkon DHCP-palvelemelta (Dynamic Host Configuration Protocol).  Jos se on ensimmäinen VM, se saa osoiteekseen `192.168.196.128`. Kun VM liikennöi internetiin, VMWaren NAT palvelin vaihtaaa sen IP-osoitteen oikean tietokoneen todelliseksi IP-osoitteeksi. NAT-palvelin löytyy osoiteesta `192.168.196.2`. Se toimii samalla reittiminä todelliseen lähiverkkoon.
+Kun tietokoneeseen (host) luodaan uusi virtuaalikone (guest) se liitetään johonkin kolmesta VNWaren vakioverkosta. Oletuksena uusi kone rakennetaan NAT-verkkoon (Network Address Translation). Siinä virtuaalikoneelle annetaan intranet-osoite. Koulussa on vakioitu siten, että virtuaalikone NAT-verkossa osoitesarjana on `192.168.196.0/24`. Se kannattaa muuttaa samaksi myös kotona, jolloin koulusta tuodut virtuaalikonet toimivat suoraan kotikoneessa ilman verkkoasetusmuutoksia. Oikea tietokone eli VMWare host käyttää silloin IP-osoiteetta `192.168.196.1` ja virtuaalikone eli VMWare guest saa osoiteensa NAT- verkon DHCP-palvelemelta (Dynamic Host Configuration Protocol).  Jos se on ensimmäinen VM, se saa osoiteekseen `192.168.196.128`. Kun VM liikennöi internetiin, VMWaren NAT palvelin vaihtaaa sen IP-osoitteen oikean tietokoneen todelliseksi IP-osoitteeksi. NAT-palvelin löytyy osoiteesta `192.168.196.2`. Se toimii samalla reittiminä todelliseen lähiverkkoon.
 
 ![PerusNatreunoin](https://github.com/dildorababaerova/VMWare-verkot/assets/122268271/444f3d1c-9e6a-419b-968a-67ed7b2cd783)
 
@@ -16,9 +16,15 @@ Esimerkkejä verkkopeiteistä
 192.168.196.128 | 255.255.255.0 | 24 | 192.168.196 | 128 |
 172.16.184.250 | 255.255.0.0 | 16 | 172.16. | 184.250 |
 10.54.27.144 | 255.0.0.0 | 8 | 10 | 54.27.144 | 16 miljoonaa
-Alunperin verkkopeitettä ei tarvittu, vaan IP-osoitteen ensimmisestä oktetista voitiin päätellä verkko- ja koneosien vlinen raja. Kyseessä ovat ns. luokkalliset osoitteet.
+
+### Luokkalliset ja luokkattomat osoitteet
+
+Alunperin verkkopeitettä ei tarvittu, vaan IP-osoitteen ensimmisestä oktetista voitiin päätellä verkko- ja koneosien välinen raja. Kyseessä ovat ns. luokkalliset osoitteet (class based addressing scheme).
 *A-luokka 1-127  16 miljonnaa konetta / verkko, järjetön määrä yhteen verkkoon
 *B-luokka 128-191, 65 tuhatta konetta / verkko, edelleen liian suur määrä koneita yhteen verkkoon
 *C-luokka 192-223, 254 konetta / verkko, useimille suuryritykselle liian pieni
 *D-luokka 224-239, ryhmälähetysosoitteet (multicast group)
 *E-luokka 240 -255, kokeilut ja kehitysprojektit (experimental)
+> 😄 Ja ymmärsivät aikoinaan varata oman koneen sisäiseen liikenteeseen viimeisen A-luokan. Windows-koneiden reititystaulussa ohjataan kaikki 127-alkuisiin osoitteisiin liikenteen yhteen **loopback** -osoitteeseen 127.0.0.1 eli vedettiin 16 miljoonaa osoitetta kankkulakaivoon.
+Jos verkko- ja kone osan raja on muodostettu muuten kuin 8 bitin välein, kysessä on luokaton osoite. Esimerkiksi voimme yhdistää kaksi peräkkäistä C- luokan osoitesarjaa yhdeksi n. 500 koneen verkoksi muuttamalla maskiä:
+Alkuperäiset C-luokat 192.168.2.0/24 ja 192.168.3.0/24 voidaan yhdistää verkoksi 192.168.2.0/23. Desimaalimaskiksi tulisi tässä tapauksessa 255.255.254.0 Verkon osoite olisi nyt 192.168.2.0 ja levitysosoite 192.168.3.255 Joissakin ohjelmistossa ei kuitenkaan voi käyttää osoitteita 192.168.3.0, vaikka ne ovat standardin mukaisesti toimivia osoitteita. 
