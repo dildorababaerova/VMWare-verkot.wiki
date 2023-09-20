@@ -15,5 +15,10 @@ Esimerkkejä verkkopeiteistä
 |---|---|---|---|---|---|
 192.168.196.128 | 255.255.255.0 | 24 | 192.168.196 | 128 |
 172.16.184.250 | 255.255.0.0 | 16 | 172.16. | 184.250 |
-10.54.27.144 | 255.0.0.0 | 8 | 10 | 54.27.144 |
-
+10.54.27.144 | 255.0.0.0 | 8 | 10 | 54.27.144 | 16 miljoonaa
+Alunperin verkkopeitettä ei tarvittu, vaan IP-osoitteen ensimmisestä oktetista voitiin päätellä verkko- ja koneosien vlinen raja. Kyseessä ovat ns. luokkalliset osoitteet.
+*A-luokka 1-127  16 miljonnaa konetta / verkko, järjetön määrä yhteen verkkoon
+*B-luokka 128-191, 65 tuhatta konetta / verkko, edelleen liian suur määrä koneita yhteen verkkoon
+*C-luokka 192-223, 254 konetta / verkko, useimille suuryritykselle liian pieni
+*D-luokka 224-239, ryhmälähetysosoitteet (multicast group)
+*E-luokka 240 -255, kokeilut ja kehitysprojektit (experimental)
