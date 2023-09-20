@@ -9,9 +9,12 @@ Kun tietokoneeseen (host) luodaan uusi virtuaalikone (guest) se liitetään joho
 ### DHCP-palvelin (Dynamic Host Configuration Protocol)
 DHCP-palvelin (Dynamic Host Configuration Protocol) on palvelu ja protokolla määrätys siitä, miten tietokone saa automattisesti toimivat IP-asetukset. VMWaren DHCP jakaa virtuaalikoneelle osoiteita väliltä 192.168.196.128-192.168.196.250. Verkkopeitteinä on oletuksena `255.255.255.0`. Sen avulla koneet saavat tiedon siitä, mikä osa IP-osoiteesta kuuluu verkko-osaan ja mikä koneosaan. 
 `255`, joka on binäärimuodossa `11111111` kertoo, ettää vastaavat osoityeen 8 bittiä (octet) kuuluvat verkko-osaan. ´0´, joka on binäärimuodossa `00000000` puolestaan kertoo, että oktetti kuuluu koneosaan. Esimerkin tapauksessa koneen `192.168.196.128` IP-osoiteesta `192.168.196` kuuluu verkko-osaan eli verkon osoite on `192.168.196.0`. Koneosa osoiteesta on viimeinen ostteti `128´. Tietikoneliikenteessä puhutaan okteteista, kun kyseessä on 8 bitin kokonaisuus. Tämä siksi, että eri aikoina tavun (byte) pituus on vaihtellut viidestä kahdeksaan bittiin. Koneelle ei voi koskaan antaa osoitetta, jonka koneosa on `0` tai `255`. IP-osoitetta, jossa kaikki koneosan bitit olisivat `1` -bittejä ei voi myöskään antaa koneelle. NAT-verkossa osoite `192.168.196.255` on varattu sanomien lähettämiseen verkkon kaikille koneille. Osoitetta kutsutaan suunnatuksilevitysosoitteksi (directed broadcast address). IP-osoite `255.255.255.155` on puolestaan yleislevitysosoite (broadcast adress) jolla paketin voi lahetää kaikkien verkkojen kaikille koneille. Jokaisen reittimen ja palomurin tehtävä on suodattaa nämä yleslevitysosoitteella varustetut paketit.
-Nykyisin ei ole tarvetta jakaa verkko- ja koneosaa pisteen kohdallta (8 bitin välein), vaan jakaminen voidaan tehdä vapaasti välillä 2-30 bittiä. Tällöin puhutaan ns. CIDR-merkkinästä (Classless Inter Domain Routing) tai luokattomista IP-osoitteista. Maski määritellään verkko osaan kuluvien bittien määrän perusteella, virtuaalikoneemme tapauksessa se olisi `192.168.196.128/124`.
+Nykyisin ei ole tarvetta jakaa verkko- ja koneosaa pisteen kohdalta (8 bitin välein), vaan jakaminen voidaan tehdä vapaasti välillä 2-30 bittiä. Tällöin puhutaan ns. CIDR-merkkinästä (Classless Inter Domain Routing) tai luokattomista IP-osoitteista. Maski määritellään verkko osaan kuluvien bittien määrän perusteella, virtuaalikoneemme tapauksessa se olisi `192.168.196.128/124`.
 Esimerkkejä verkkopeiteistä
-| IP-osoite |Perinteinen maski | CIDR-maski | Verkko-osa (net)| Kone-osa (host) |
-|---|---|---|---|---|
+| IP-osoite |Perinteinen maski | CIDR-maski | Verkko-osa (net) | Kone-osa (host) | Max konemäärä/verkko
+|---|---|---|---|---|---|
+192.168.196.128 | 255.255.255.0 | 24 | 192.168.196 | 128 |
+172.16.184.250 | 255.255.0.0 | 16 | 172.16. | 184.250 |
 
+10.54.27.144 | 255.0.0.0 | 8 | 10 | 54.27.144
 
