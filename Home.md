@@ -42,3 +42,19 @@ Alkuperäiset C-luokat 192.168.2.0/24 ja 192.168.3.0/24 voidaan yhdistää verko
 Toinen tyyppillinen tilanne on minimikokoisen verkon luominen kodin ja operattoriverkon välille. Siinä on 4 osoitetta: verkon osoite, verko levitysosoite sekä osoite ADSL-reitittimelle ja sen vastinparille operatorin päätekeskuksessa. CIDR-maski on `/30` ja desimaalimaski `255.255.255.252`. Todellisuudessa sekä osoite että maski ovat 32-bittisiä binäärilukuja. Maskissa oleva 1-bitti kertoo, että vastaava bitti osoitteesta kuuluu osoitteen verkko-osaan, 0-bitti taas kertoo sen kuluvan koneosaan.
 
 Esim.`/30`, `255.255.255.252` maski on todellisuudessa `11111111111111111111111111111100`. Maskissa ei voi olla nollia ykkösten välissä, eikä viimeinen bitti voi olla 1.
+### Yksityiset ja julkiset osoitteet
+Yksityisiä (private, intranet) osoitteita ei omista kukaan, vaan kaikki halukkaat voivat käyttää niitä omien sisäisten verkkojensa laitteissa. Tästä syystä niillä ei voi suoraan käydä internet-liikkennettä, vaan ne on vaihdetttava NAT-palvelussa julkisiksi IP-osoitteiksi (public,internet). Julkiset IP-osoiteet on ostettava ja rekisteröitävä niitä käytävälle organisaatiolle. Myös yksityishenkilö voi ostaa itselleen osoitteen. Käytänössä yksityishenkilö käyttä oman operatorinsa julkista IP-osoitetta. Se voi olla muuttumaton (kiinteä, static)tai muutuva (dynaminen), jolloin se saadaan operaattorin DHCP-palvelimelta.
+
+Yksityiset osoitteet:
+* A-luokka 10.0.0/8
+* B-luokka 172.16.0.0/16- 172.31.0.0/16 (16 kpl à 65 000 konetta)
+* C-luokat 192.168.0.0/24 -192.168.255.0/24 (256 kpl à 250 konetta)
+
+### DNS-palvelin
+Domain Name Services on koko internetin kattava hajautettu tietokanta, josta löytyvät verkkojen ja koneiden nimet ja niita vastaavat IP-osoiteet. Jokaisella internetiin näkyvällä verkolla pitää ollla DNS-palvelin, joka tuntee tämän verkon koneiden nimet ja IP-osoitteet. DNS-palvilimen ei tarvitse olla fyysisesti samassa verkossa, vaan se voi ostaa palveluna omalta operaattorilta. Yleensä organisaatiot asentavat DNS-palvelimen myös sisäisiin verkoihinsa, joiden ei haluta näkyvän internetiin. Tähän tarkoitukseen luodaan verkkotyypi, joka ei sisältyy internetin hierarkiaan, esim. `.intra` tai `local`.
+#### Domain-nimet
+Internetissä käytetään ns.hierarkkisia nimiä, jotka nimeävät yleensä koneen, omistavan organisaation ja verkon tyypin. Esim. `ww.raseko.fi` DNS nimessä www koneen nimi, raseko on organisaation nimi ja verkon tyypi on kansallinen (Suomalainen) verkko. Nimi voidaan muodostaa myös pidemmäksi tai lyhyemmäksi, esim. `www.europe.bigcompany.com`, jossa on mukana organisaanioyksikkö (OU) europe tai lyhyemmäksi esim. `www.fi`, jossa on organisaatio (www) ja verkon tyyppi. Koneet rekisteröidään omaan DNS-palvelimeen osoitetietueina (A-record IPv4:ssä AAAA-record IPv6:ssa). A-tietue näyttää seuraavalta `postgres1 IN A 192.168.196.10` tietue sijaitsee tietokannassa vyöhykkeessä (zone) `tivi20oa.intra`. Täällä rakenteella voidaan selvitää koneen `postgres.tivi20oa.intra` IP-osoite.
+
+### NAT-palvelin
+NAT-palvelin muuttaa lähiverkon sisällä käytettävät uyksityiset IP-osoiteet julkiseksi IP-osoitteiksi dilloin, kun lähiverkosta liikennöidään internetiin. Monissa organisaatioissa palvelua käytetään myös omien sisäisten lähiverkkojen välillä liikennöitäessä. Palvelua käytetään IPv4 osoitteiden kanssa, koska niitä ei riitä enää kaikille maailmaan internettiin liitetyille koneille. IPv6, jossa osoitteessa on 128 bittiä, ei käytä NAT-palvelua.
+ 
